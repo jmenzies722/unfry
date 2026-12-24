@@ -1,0 +1,6 @@
+#!/bin/bash
+case "$*" in
+  *LISTEN*) printf 'p302\nf1\nn*:3000\np310\nf1\nn127.0.0.1:5173\np330\nf1\nn[::1]:54361\n';;
+  *ESTABLISHED*) printf 'p302\nf2\nn127.0.0.1:3000->127.0.0.1:60000\np330\nf2\nn10.0.0.1:61000->1.2.3.4:443\n';;
+  *cwd*) printf 'p301\nfcwd\nn/Users/j/Code/shop/web\np330\nfcwd\nn/Users/j/Code/0123456789012345678901234567890123/api\n';;
+esac

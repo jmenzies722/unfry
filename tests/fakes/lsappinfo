@@ -1,0 +1,3 @@
+#!/bin/bash
+[ -e "$W/nofront" ] && exit 0
+if [ "$1" = front ]; then echo "ASN:0x0-0x1:"; else echo '    pid = 100 !cgsConnection'; fi

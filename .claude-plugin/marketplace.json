@@ -1,0 +1,14 @@
+{
+  "name": "unfry",
+  "description": "The unfry skill for Claude Code.",
+  "owner": {
+    "name": "jmenzies722"
+  },
+  "plugins": [
+    {
+      "name": "unfry",
+      "source": "./",
+      "description": "Find the dev servers, builds and simulators you left running and slow them down without quitting them. Fully reversible."
+    }
+  ]
+}

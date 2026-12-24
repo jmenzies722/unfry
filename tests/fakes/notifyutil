@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "com.apple.system.thermalpressurelevel 0"

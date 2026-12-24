@@ -1,0 +1,58 @@
+#!/bin/bash
+# pid ppid pgid pri tty etime command | full command line. "@" marks another user.
+[ -e "$W/hang" ] && exec sleep 30
+me=$(id -u); other=$((me + 1))
+table() { cat <<'T'
+1 0 1 37 ?? 03-00:00:00 @/sbin/launchd|/sbin/launchd
+100 1 100 47 ?? 05:00:00 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome|x
+101 1 101 47 ?? 05:00:00 /Applications/Google Chrome.app/Contents/Frameworks/Helper.app/Contents/MacOS/Google Chrome Helper|x
+200 1 200 31 ?? 05:00:00 /Applications/Dropbox.app/Contents/MacOS/Dropbox|x
+201 1 201 31 ?? 05:00:00 /Applications/Google Drive.app/Contents/MacOS/Google Drive|x
+210 1 210 31 ?? 05:00:00 @/Applications/OneDrive.app/Contents/MacOS/OneDrive|x
+211 1 211 31 ?? 05:00:00 /Applications/Box.app/Contents/MacOS/Box|x
+300 1 300 31 ttys001 05:00:00 -zsh|-zsh
+301 300 301 31 ttys001 03:00:00 npm run dev|npm run dev --token=SECRET
+302 301 301 31 ttys001 03:00:00 node|node /p/node_modules/.bin/next dev
+303 302 301 31 ttys001 03:00:00 node|node /p/worker.js
+310 300 310 31 ttys001 10:00 node|node /q/node_modules/.bin/vite --port 5173
+320 300 320 31 ttys001 01:30:00 cargo|cargo build --release
+321 320 320 31 ttys001 01:30:00 /usr/bin/clang|clang -c x.c
+330 1 330 31 ?? 02-00:00:00 node|node server.cjs
+340 1 340 31 ?? 09:00:00 node|node node_modules/.bin/vitest
+350 300 350 31 ttys001 10:00 vim|vim vite.config.ts
+400 1 400 47 ?? 05:00:00 /Applications/zoom.us.app/Contents/MacOS/zoom.us|x
+401 1 401 47 ?? 05:00:00 /Applications/zoom.us.app/Contents/Frameworks/cpthost.app/Contents/MacOS/CptHost|x
+402 1 402 47 ?? 05:00:00 /Applications/Music Thing.app/Contents/MacOS/Music Thing|x
+500 1 500 47 ?? 03-00:00:00 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder|x
+600 1 600 4 ?? 05:00:00 /Applications/Napping.app/Contents/MacOS/Napping|x
+700 1 700 31 ?? 02:30:00 launchd_sim|launchd_sim x
+701 700 701 31 ?? 02:30:00 /L/CoreSimulator/R/usr/libexec/backboardd|x
+702 700 702 31 ?? 02:30:00 /L/CoreSimulator/R/PhotoAnalysis.framework/Support/photoanalysisd|x
+703 700 703 4 ?? 02:30:00 /L/CoreSimulator/R/usr/libexec/quiet|x
+710 1 710 31 ?? 03-00:00:00 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/SimRenderServer|x
+800 1 800 31 ?? 09:00:00 /Users/j/.local/bin/claude|claude -p run next dev for me
+801 800 800 31 ?? 09:00:00 node|node /m/mcp-server.js
+802 800 802 31 ?? 09:00:00 /bin/zsh|zsh -c npm run start
+803 802 802 31 ?? 09:00:00 node|node /r/index.js
+850 800 850 31 ?? 01:00 /bin/bash|/bin/bash /s/unfry-demo
+900 1 900 31 ?? 05:00:00 /Applications/Notes Plus.app/Contents/MacOS/Notes Plus|x
+901 1 901 31 ?? 05:00:00 /Applications/Quiet.app/Contents/MacOS/Quiet|x
+T
+[ -e "$W/kids" ] && echo '304 302 999 '"$(pri_of 302)"' ttys001 00:01 node|node /p/late.js'
+}
+pri_of() { [ "$(grep -E -- "-[bB] -p $1\$" "$W/calls" 2>/dev/null | tail -1 | cut -c1-2)" = -b ] && echo 4 || echo 31; }
+start() { grep -qx "$1" "$W/reused" 2>/dev/null && echo "Fri Dec 25 09:00:00 2026" || echo "Thu Dec 24 10:00:00 2026"; }
+fmt="$*"
+table | while IFS='|' read -r left args; do
+  set -f; set -- $left; pid=$1 ppid=$2 pgid=$3 pri=$4 tty=$5 et=$6; shift 6; comm="$*"
+  u=$me; case "$comm" in @*) u=$other; comm=${comm#@};; esac
+  [ "$pri" = 4 ] || [ "$pid" = 304 ] || pri=$(pri_of "$pid")
+  case "$fmt" in
+    "-Ao pid=,ppid=,pgid=,uid=,pri=,rss=,tty=,etime=,lstart=,comm=")
+      printf '%5s %5s %5s %5s %3s %6s %-8s %11s %s     %s  \n' "$pid" "$ppid" "$pgid" "$u" "$pri" 2048 "$tty" "$et" "$(start "$pid")" "$comm";;
+    "-Ao args=") echo "$args";;
+    "-Ao pid=,args=") printf '%5s %s\n' "$pid" "$args";;
+    "-Ao pid=,ppid=,pgid=,pri=,lstart=") printf '%5s %5s %5s %3s %s     \n' "$pid" "$ppid" "$pgid" "$pri" "$(start "$pid")";;
+    *) echo "fake ps: $fmt" >&2; exit 2;;
+  esac
+done

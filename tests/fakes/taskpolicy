@@ -1,0 +1,3 @@
+#!/bin/bash
+grep -qx "$3" "$W/deny" 2>/dev/null && exit 70
+echo "$*" >> "$W/calls"

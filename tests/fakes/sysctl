@@ -1,0 +1,2 @@
+#!/bin/bash
+case "$2" in *perflevel0*) echo 8;; *perflevel1*) echo 2;; *brand*) echo "Apple Test";; esac

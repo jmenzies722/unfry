@@ -1,0 +1,16 @@
+{
+  "name": "unfry",
+  "description": "Find the dev servers, builds and simulators you left running and slow them down without quitting them. Fully reversible.",
+  "version": "0.2.0",
+  "author": {
+    "name": "jmenzies722"
+  },
+  "repository": "https://github.com/jmenzies722/unfry",
+  "license": "MIT",
+  "keywords": [
+    "macos",
+    "apple-silicon",
+    "performance",
+    "thermal"
+  ]
+}
