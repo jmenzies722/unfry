@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-step="0">
+<head>
+<meta charset="utf-8">
+<title>{{NAME}} your Mac</title>
+<meta name="claude:search" content="Landing page for {{NAME}}, a free Claude Code skill that finds forgotten builds, simulators and dev servers and moves them onto a Mac's efficient cores. A cartoon laptop frying an egg on red gingham turns icy blue when you press the {{CMD}} button. Explains how it works, what it never touches, its limits and how to install it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Finds the simulators, builds and dev servers you forgot about, and slows them down. Nothing gets closed. A free Claude Code skill.">
+<meta property="og:title" content="Your Mac is fried. {{NAME}} it.">
+<meta property="og:description" content="Finds the simulators, builds and dev servers you forgot about, and slows them down. Nothing gets closed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{SITE}}/">
+<meta property="og:image" content="{{SITE}}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="in">
+    <nav aria-label="Main">
+      <strong>{{NAME}}</strong>
+      <a href="#how">How it works</a>
+      <a href="#use">Video</a>
+      <a href="#install">Install</a>
+      <!--live--><a href="https://github.com/{{REPO}}">GitHub</a><!--/live-->
+    </nav>
+    <div class="pitch">
+      <h1><span class="hot">Your Mac is fried. Unfry it.</span><span class="cold">Breakfast is cancelled.</span></h1>
+      <p>Finds the simulators, builds and dev servers you forgot about, and slows them down. Nothing gets closed. It’s a free, open source Claude Code skill.</p>
+      <div class="acts">
+        <button class="go" type="button"><b>{{CMD}}</b><span>Try it on this page</span></button>
+        <a href="#install">Install it on your Mac</a>
+      </div>
+    </div>
+    <div id="stage"></div>
+  </div>
+</section>
+<div id="say" class="vh" role="status"></div>
+<main>
+<section id="how">
+  <div class="in">
+    <div class="head">
+      <h2>One command, six stages</h2>
+      <button class="go" type="button"><b>{{CMD}}</b><span>Try it on this page</span></button>
+    </div>
+    <ol class="pipe">
+      <li><h3>scan</h3><p>Lists every running process and open port.</p></li>
+      <li><h3>sort</h3><p>Measures the CPU, groups processes into jobs, and flags what looks forgotten.</p></li>
+      <li><h3>guard</h3><p>Locks out the app in front, calls, media and macOS.</p></li>
+      <li><h3>ask</h3><p>Claude shows the heavy jobs, and you pick which can slow down.</p></li>
+      <li><h3>slow</h3><p>macOS moves them to the slow lane: efficient cores that use much less power.</p></li>
+      <li><h3>verify</h3><p>Asks macOS whether every process really moved, and measures again.</p></li>
+    </ol>
+    <div class="chip">
+      <div>
+        <h3>Fast cores</h3>
+        <div class="zone" id="fast">
+          <div class="mine"><span>Your work<em>Protected</em></span><i></i></div>
+          <span class="chore call">iOS Simulator<u>26%</u></span><span class="chore call">Dev server<u>54%</u></span><span class="chore call">Old build<u>92%</u></span><span class="chore call">Test watcher<u>31%</u></span><span class="chore call">Another dev server<u>12%</u></span><span class="chore">Photo analysis<u>30%</u></span><span class="chore">Cloud sync<u>40%</u></span>
+        </div>
+      </div>
+      <div>
+        <h3>Efficient cores <em>Still running</em></h3>
+        <div class="zone" id="slow"><p class="empty">Plenty of room here</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="proof">
+  <div class="in">
+    <div>
+      <h2>See what’s cooking</h2>
+      <p>A real run, start to finish. Every line is work that was done, and a dev server and all its workers count as one job.</p>
+      <p><code>{{CMD}} status</code> shows you the list and changes nothing.</p>
+      <p>Nothing forgotten right now? <code>{{CMD}} demo</code> starts a harmless busy job for five minutes, so you can watch it work.</p>
+    </div>
+    <figure>
+      <ul class="term">
+        <li><b>SCAN</b><span>1332 processes, 33 open ports</span></li>
+        <li><b>SORT</b><span>637 jobs of yours, 4 busy, 0 background chores, 1 that looks forgotten</span></li>
+        <li><b>GUARD</b><span>9 off limits: Claude, WindowServer, avconferenced and 6 more</span></li>
+        <li><b>ASK</b><span>4 jobs could slow down, using 195% CPU</span></li>
+        <li class="job"><i style="--w:100%"></i><b>101%</b> claude session</li>
+        <li class="job"><i style="--w:76%"></i><b>76%</b> {{NAME}} demo job</li>
+        <li class="job"><i style="--w:12%"></i><b>12%</b> Side project</li>
+        <li><b>SLOW</b><span>1 job moved to the slow lane, still running</span></li>
+        <li><b>VERIFY</b><span>macOS confirms 1 of 1 processes are in the slow lane<br><mark>74% to 18% CPU</mark> {{NAME}} demo job</span></li>
+        <li class="end">Undo any time: {{CMD}} undo</li>
+      </ul>
+      <figcaption>A real run on a busy M1 Pro, slowing the built-in demo job. Shortened, with one app renamed for privacy. 100% is one full core, and your numbers will differ.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="touch" aria-label="What it touches">
+  <div class="field ask">
+    <h2>Slowed if you say yes</h2>
+    <ul><li>Dev servers<small>Look forgotten after 2 hours with nothing connected</small></li><li>Simulators<small>Look forgotten after 2 hours</small></li><li>Builds and test runs<small>Look forgotten after 1 hour</small></li><li>Containers, agents, other apps</li></ul>
+  </div>
+  <div class="field ease">
+    <h2>Slowed right away</h2>
+    <ul><li>Cloud sync</li><li>Photo and media analysis</li><li>Updaters</li><li>Adobe helpers</li></ul>
+  </div>
+  <div class="field never">
+    <h2>Never touched</h2>
+    <ul><li>The app in front of you</li><li>Calls, music and video</li><li>Anything keeping your Mac awake</li><li>macOS itself</li></ul>
+  </div>
+</section>
+<section id="use">
+  <div class="in">
+    <figure>
+      <video controls playsinline preload="none" poster="poster.jpg" width="1280" height="720" aria-label="{{NAME}} demo video, 36 seconds"><source src="unfry.mp4" type="video/mp4"></video>
+      <figcaption>The whole idea in 36 seconds, with sound. The jobs are examples and the egg is a cartoon.</figcaption>
+    </figure>
+    <div>
+      <h2>What it won’t do</h2>
+      <ul>
+        <li><b>Make your app faster by itself.</b> It’s a brake on background work.</li>
+        <li><b>Promise you degrees.</b> macOS needs admin rights to read the temperature, and {{NAME}} never asks for them.</li>
+        <li><b>Phone home.</b> It never uses the network.</li>
+        <li><b>Do as much on Intel.</b> Those Macs have no efficient cores, so it only lowers priority.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<section id="install" class="gingham">
+  <div class="in">
+    <div class="top">
+      <div>
+        <h2>Unfry your Mac</h2>
+        <p>Free and open source under the MIT license. You need a Mac and Claude Code. After installing, you can also just say “my Mac is hot”.</p>
+        <!--soon--><p class="soon">Not released yet. These commands will work once the GitHub repo is public.</p><!--/soon-->
+      </div>
+      <canvas id="mascot" aria-hidden="true"></canvas>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <div><h3>In Terminal</h3><button class="copy" type="button" data-for="c1" aria-label="Copy the Terminal commands">Copy</button></div>
+        <p>Copies the skill into place. The command is <code>{{CMD}}</code>.</p>
+        <pre id="c1">git clone https://github.com/{{REPO}}
+mkdir -p ~/.claude/skills
+cp -R {{SLUG}}/skills/{{SKILL}} ~/.claude/skills/</pre>
+      </div>
+      <div class="way">
+        <div><h3>In Claude Code</h3><button class="copy" type="button" data-for="c2" aria-label="Copy the Claude Code commands">Copy</button></div>
+        <p>Installs it as a plugin. The command is <code>/{{SLUG}}:{{SKILL}}</code>. Run these one at a time.</p>
+        <pre id="c2">/plugin marketplace add {{REPO}}
+/plugin install {{SLUG}}@{{SLUG}}</pre>
+      </div>
+    </div>
+    <footer>
+      <span>{{NAME}} is not affiliated with Apple or Anthropic.</span>
+      <!--live--><a href="https://github.com/{{REPO}}">Source on GitHub</a><!--/live-->
+    </footer>
+  </div>
+</section>
+<script src="egg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
