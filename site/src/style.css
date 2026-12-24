@@ -140,7 +140,7 @@ footer{margin-top:64px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:
   nav{gap:4px 16px}nav a[href="#how"]{display:none}
   .chip{padding:16px;border-radius:24px}.chore{padding:7px 12px;font-size:15px}.zone{padding:12px;gap:8px}#fast{min-height:270px}:root[data-state=cool] .mine{min-height:246px}
   .term{padding:20px 16px;font-size:14px}.term .job{grid-template-columns:3.4em 2.6em minmax(0,1fr);padding-left:0;font-size:14px}
-  .top{align-items:flex-start;flex-direction:column-reverse}.way{padding:20px}.way pre{font-size:14px}
+  .top{align-items:flex-start;flex-direction:column-reverse}.way{padding:20px}.way pre{font-size:clamp(10.8px,3.4vw,14px)}
 }
 @media(prefers-reduced-motion:reduce){*,html,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .field small{display:block;font-size:16px;font-weight:500;margin-top:2px}
