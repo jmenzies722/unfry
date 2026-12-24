@@ -6,6 +6,13 @@ A Claude Code skill that finds the simulators, builds and dev servers you forgot
 about, and slows them down. Nothing gets closed, and `/unfry undo` puts
 everything back.
 
+[![Animated demo: a laptop so hot it fries an egg, then Unfry scans, sorts, guards, asks, slows and verifies](docs/demo.webp)](https://jmenzies722.github.io/unfry/unfry.mp4)
+
+This preview is sped up. [Watch the full video with sound](https://jmenzies722.github.io/unfry/unfry.mp4)
+(36 seconds), or see [the website](https://jmenzies722.github.io/unfry/).
+
+What it prints when you run it:
+
 ```
 UNFRY  Apple M1 Pro, 8 performance cores, 2 efficiency
 
