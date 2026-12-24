@@ -23,7 +23,7 @@ p code,li code,dd code{font-size:.9em}
 #hero .in{position:relative;display:grid;grid-template:auto 1fr/minmax(0,1.05fr) minmax(0,1fr);min-height:min(100svh,900px);column-gap:32px}
 nav{grid-column:1/-1;display:flex;align-items:center;gap:8px 28px;padding-block:20px;font-weight:700}
 nav strong{font:400 26px/1 Bagel,Bri,sans-serif;margin-inline-end:auto}
-nav a{padding-block:10px;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a{white-space:nowrap;padding-block:10px;text-decoration:none}nav a:hover{text-decoration:underline}
 .pitch{align-self:center;padding-bottom:64px}
 h1{font-size:clamp(44px,6.3vw,88px)}
 h1{display:grid;align-items:end}
@@ -137,6 +137,7 @@ footer{margin-top:64px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:
   .field,.field:first-child,.field:last-child{padding-inline:max(20px,calc((100vw - 1240px)/2))}
 }
 @media(max-width:600px){
+  nav{gap:4px 16px}nav a[href="#how"]{display:none}
   .chip{padding:16px;border-radius:24px}.chore{padding:7px 12px;font-size:15px}.zone{padding:12px;gap:8px}#fast{min-height:270px}:root[data-state=cool] .mine{min-height:246px}
   .term{padding:20px 16px;font-size:14px}.term .job{grid-template-columns:3.4em 2.6em minmax(0,1fr);padding-left:0;font-size:14px}
   .top{align-items:flex-start;flex-direction:column-reverse}.way{padding:20px}.way pre{font-size:14px}
